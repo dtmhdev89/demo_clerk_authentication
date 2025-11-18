@@ -11,7 +11,9 @@ export default function Home() {
   useEffect(() => {
     const fetchToken = async () => {
       if (isSignedIn) {
-        const sessionToken = await getToken();
+        const sessionToken = await getToken({
+          template: "backend_api"
+        });
         setToken(sessionToken);
         console.log("Session token:", sessionToken);
       }
